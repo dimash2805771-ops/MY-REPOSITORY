@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .slide {
+            display: none;
+            text-align: center;
+            padding: 100px;
+        }
+        .active {
+            display: block;
+        }
+        .navigation {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide active">
+        <h1>Welcome to My Presentation</h1>
+        <p>This is the first slide of the presentation.</p>
+    </div>
+    <div class="slide">
+        <h1>Slide 2</h1>
+        <p>This is the second slide.</p>
+    </div>
+    <div class="slide">
+        <h1>Slide 3</h1>
+        <p>This is the third slide.</p>
+    </div>
+    <div class="navigation">
+        <button onclick="prevSlide()">Previous</button>
+        <button onclick="nextSlide()">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+    </script>
+
+</body>
+</html>
